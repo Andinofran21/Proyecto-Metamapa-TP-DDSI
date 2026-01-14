@@ -1,0 +1,189 @@
+.hover-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Modo lista */
+.list-view .col-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.list-view .card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 160px;
+}
+
+.list-view .card img {
+    width: 180px;
+    height: 100%;
+    border-radius: 8px 0 0 8px;
+    object-fit: cover;
+}
+
+.list-view .card-body {
+    text-align: left;
+    padding-left: 20px;
+}
+
+/*Checkboxes*/
+/* Estilo para limitar la altura y permitir scroll */
+.fuentes-scroll-container {
+    max-height: 200px;       /* Altura máxima fija */
+    overflow-y: auto;        /* Scroll vertical automático */
+    border: 1px solid #dee2e6; /* Borde sutil para delimitar el área */
+    border-radius: 0.375rem; /* Bordes redondeados de Bootstrap */
+    background-color: #fff;
+}
+
+/* Opcional: Estilar el scrollbar para que sea más sutil (Webkit/Chrome/Edge) */
+.fuentes-scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+.fuentes-scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.fuentes-scroll-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Badge estilo "Categoría de Hecho" (Amarillo) */
+.badge-category {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    background-color: var(--color-resaltado); /* Amarillo */
+    color: var(--color-texto);
+    border-radius: 24px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none; /* Sin borde para que se parezca a los hechos */
+    margin-bottom: 0.5rem;
+}
+
+
+/* === MATERIAL DESIGN CARDS === */
+.material-card {
+    border: none; /* Material no usa bordes grises por defecto */
+    border-radius: 16px; /* Bordes más redondeados (M3 standard) */
+    background-color: var(--color-fondo);;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Elevación 1 */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden; /* Para que la imagen respete el borde */
+    position: relative;
+}
+
+.material-card:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); /* Elevación 2 al hover */
+    transform: translateY(-2px);
+}
+
+/* Área clickeable principal (Imagen + Texto) */
+.card-action-area {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.card-action-area:hover {
+    color: inherit; /* Evita que el texto se ponga azul link */
+    background-color: rgba(0,0,0,0.02); /* Sutil efecto de overlay */
+}
+
+/* Tipografía */
+.card-title {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #1f1f1f; /* Gris casi negro Material */
+}
+
+/* Área de Acciones (Botones abajo) */
+.card-actions {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between; /* Separa los grupos */
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #f0f0f0; /* Sutil línea divisoria */
+}
+
+/* Grupo de botones Admin (derecha) */
+.admin-actions {
+    display: flex;
+    gap: 4px; /* Espacio entre iconos */
+}
+
+/* === SEGMENTED BUTTONS (Toggle Vista) === */
+.segmented-control {
+    background-color: var(--color-fondo);
+    padding: 4px;
+    border-radius: 24px; /* Pill shape */
+    display: inline-flex;
+}
+
+.segmented-btn {
+    border: none;
+    background: transparent;
+    border-radius: 20px;
+    padding: 6px 16px;
+    color: var(--color-texto-secundario);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.segmented-btn.active {
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+/* === ESTILOS LIST VIEW === */
+.list-view .col-12 {
+    width: 100%;
+}
+
+.list-view .material-card {
+    flex-direction: row;
+    height: auto;
+    align-items: center;
+}
+
+.list-view .card-img-top {
+    width: 200px;
+    height: 140px !important; /* Forzar altura en lista */
+    border-radius: 0; /* Quitar redondeo para que pegue al borde */
+}
+.list-view .card-action-area {
+    flex-direction: row;
+}
+.list-view .card-body {
+    text-align: left !important;
+    padding-left: 2rem;
+}
+.list-view .card-actions {
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 2rem;
+    border-left: 1px solid #f0f0f0;
+}
+
+@media (max-width: 768px) {
+    .list-view .material-card { flex-direction: column; }
+    .list-view .card-img-top { width: 100%; height: 180px !important; }
+    .list-view .card-actions { flex-direction: row; border-left: none; }
+}

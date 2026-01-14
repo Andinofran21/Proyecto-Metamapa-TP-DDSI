@@ -1,0 +1,124 @@
+<html  th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<th:block th:fragment="extraCss">
+    <link rel="stylesheet" th:href="@{/css/hechos.css}">
+    <style>
+        /* Ajustes específicos para esta vista */
+        .header-contribuciones {
+            background: linear-gradient(135deg, var(--color-primario) 0%, #1e6fb8 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Patrón de fondo sutil (opcional) */
+        .header-contribuciones::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background-image: url('/images/landing/mapa2.png');
+            opacity: 0.1;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+    </style>
+
+    <link rel="stylesheet" th:href="@{/css/colecciones.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</th:block>
+
+<div th:fragment="contenido">
+
+    <section class="py-5 bg-light text-center">
+        <div class="container">
+            <h1 class="fw-bold mb-3">Mis Contribuciones</h1>
+            <p class="text-muted mb-4 fs-5">
+                Tu historial de aportes a la comunidad de MetaMapa.
+            </p>
+
+            <div class="d-flex justify-content-center mb-4">
+                <a th:href="@{/hechos/nuevo}" class="btn btn-success">
+                    <i class="bi bi-plus-circle me-1"></i> Nuevo Hecho
+                </a>
+            </div>
+
+            <p class="text-muted small" th:if="${not #lists.isEmpty(hechosUsuario)}">
+                <i class="bi bi-journal-check me-1"></i>
+                Has registrado <strong class="text-dark" th:text="${hechosUsuario.size()}">0</strong> hechos.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container">
+
+            <div class="text-center py-5 bg-white rounded-3 shadow-sm border border-dashed" th:if="${#lists.isEmpty(hechosUsuario)}">
+                <i class="bi bi-clipboard-data display-4 text-muted mb-3"></i>
+                <h3 class="h4 text-dark">Aún no has cargado hechos</h3>
+                <p class="text-muted mb-4">Tus aportes son valiosos para mantener el mapa actualizado.</p>
+                <a th:href="@{/hechos/nuevo}" class="btn btn-primary">
+                    Comenzar a contribuir
+                </a>
+            </div>
+
+            <div class="row g-4" th:if="${not #lists.isEmpty(hechosUsuario)}">
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="hecho : ${hechosUsuario}">
+
+                    <div class="card h-100 shadow-sm border-0 hover-card d-flex flex-column">
+
+                        <div class="position-relative">
+                            <img class="card-img-top rounded-top"
+                                 th:src="${hecho.imagenPortada}"
+                                 th:alt="${hecho.titulo}"
+                                 style="height: 180px; object-fit: cover;">
+
+                            <span class="position-absolute top-0 end-0 m-2 badge bg-success bg-opacity-75">
+                                Publicado
+                            </span>
+                        </div>
+
+                        <div class="card-body d-flex flex-column flex-grow-1">
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark border" th:text="${hecho.categoria}">Categoría</span>
+                            </div>
+
+                            <h5 class="card-title fw-semibold mb-2 text-truncate"
+                                th:text="${hecho.titulo}"
+                                th:title="${hecho.titulo}">
+                                Título del Hecho
+                            </h5>
+
+                            <p class="text-muted small mb-3">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                <span th:text="${#temporals.format(hecho.fechaAcontecimiento, 'dd/MM/yyyy')}">Fecha</span>
+                            </p>
+
+                            <div class="mt-auto d-flex justify-content-between gap-2 border-top pt-3">
+                                <a th:href="@{'/hechos/detalle/' + ${hecho.id}}" class="btn btn-sm btn-outline-primary flex-grow-1">
+                                    <i class="bi bi-eye"></i> Ver
+                                </a>
+                                <a href="#" class="btn btn-sm btn-outline-secondary" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div> </div> </div>
+    </section>
+</div>
+</html>

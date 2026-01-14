@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:fragment="extraCss">
+        <link rel="stylesheet" th:href="@{/css/estadisticas.css}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    </th:block>
+</head>
+
+<div th:fragment="contenido">
+    <main class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 th:text="${titulo}">Estadísticas de Colecciones</h1>
+            <a th:href="${urlExportarColecciones}" class="btn btn-success">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Exportar CSV
+            </a>
+        </div>
+
+        <div class="stat-card-simple">
+            <div class="table-responsive-sm">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                    <tr>
+                        <th class="text-center">Colección</th>
+                        <th class="text-center">Provincia(Con más hechos)</th>
+                        <th class="text-center">Cantidad Hechos</th>
+                        <th class="text-center">Acción</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(estColecciones)}">
+                        <td colspan="4" class="text-center p-4">No hay datos de colecciones disponibles.</td>
+                    </tr>
+                    <tr th:each="col : ${estColecciones}">
+                        <td class="text-center" th:text="${col.titulo_coleccion}"></td>
+                        <td class="text-center" th:text="${col.provincia}"></td>
+                        <td class="text-center" th:text="${col.cantidad_hechos}"></td>
+                        <td class="text-center">
+                            <a th:href="@{'/colecciones/' + ${col.id_coleccion}}" class="btn btn-primary btn-sm">Ver</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a th:href="@{/estadisticas}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Volver al Dashboard
+            </a>
+        </div>
+    </main>
+</div>
+</html>

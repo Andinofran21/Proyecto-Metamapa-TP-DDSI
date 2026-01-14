@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:fragment="extraCss">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+
+        <style>
+            #mapa-contenedor {
+                height: 85vh;
+                width: 100%;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                z-index: 1;
+                border: 1px solid #ddd;
+            }
+            .map-wrapper { position: relative; margin-top: 1rem; }
+        </style>
+    </th:block>
+</head>
+
+<body>
+<div th:fragment="contenido">
+    <div class="container-fluid px-4 py-3">
+
+        <div class="d-flex align-items-center mb-3">
+            <div class="me-3">
+                <a th:if="${coleccionId != null}" th:href="@{'/colecciones/' + ${coleccionId}}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left"></i> Volver a Colección
+                </a>
+                <a th:if="${hechoId != null}" th:href="@{'/hechos/detalle/' + ${hechoId}}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left"></i> Volver al Hecho
+                </a>
+                <a th:if="${coleccionId == null and hechoId == null}" th:href="@{/metamapa}" class="btn btn-outline-primary">
+                    <i class="bi bi-list-ul"></i> Volver
+                </a>
+            </div>
+            <h2 class="text-primary fw-bold mb-0">
+                <i class="bi bi-geo-alt-fill"></i> <span th:text="${titulo}">Mapa</span>
+            </h2>
+        </div>
+
+        <div class="map-wrapper">
+            <div id="mapa-contenedor"></div>
+        </div>
+
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            // Thymeleaf serializa la lista de HechoOutputDTO a JSON aquí
+            var hechosData = /*[[${listaHechos}]]*/ [];
+            var hechoIdTarget = /*[[${hechoId}]]*/ null;
+            /*]]>*/
+        </script>
+
+    </div>
+</div>
+
+<th:block th:fragment="extraJs">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+
+    <script th:src="@{/js/mapa.js}"></script>
+</th:block>
+</body>
+</html>

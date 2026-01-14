@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:fragment="extraCss">
+        <style>
+            /* Elimina la transición de tiempo de Bootstrap para que el cambio sea inmediato */
+            .texto-instantaneo.collapsing {
+                transition: none !important;
+                display: none !important; /* Oculta el estado intermedio */
+            }
+            .texto-instantaneo {
+                transition: none !important;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+<div th:fragment="contenido" class="container py-5">
+    <h2 class="mb-4 border-bottom pb-2">Solicitudes de Eliminación</h2>
+
+    <div class="d-flex flex-column gap-3">
+        <!-- Estado  = 1 -->
+        <div th:each="sol : ${solicitudes}" th:if="${sol.estado.name() == 'PENDIENTE' }"
+             class="card shadow-sm w-100 "
+            style="background-color: #ffffff;">
+            <div class="card-body d-flex align-items-start justify-content-between flex-wrap">
+
+                <div class="flex-grow-1 pe-3" style="min-width: 0;">
+                    <h5 class="text-dark mb-1">
+                        Hecho ID: <span th:text="${sol.id_hecho}" class="text-dark">#123</span>
+                    </h5>
+                    <p class="text-muted mb-2 small">
+                        <i class="bi bi-calendar"></i> <span th:text="${sol.fechaCreacion}">Fecha</span>
+                    </p>
+
+                    <div th:with="esLargo=${sol.fundamento != null and #strings.length(sol.fundamento) > 150}">
+
+                        <p class="mb-0 fw-bold text-dark text-break">
+                            Motivo:
+
+                            <span th:unless="${esLargo}" th:text="${sol.fundamento}" class="fst-italic fw-normal"></span>
+
+                            <span th:if="${esLargo}" class="fst-italic fw-normal">
+
+                            <span th:id="'resumen-' + ${sol.id}"
+                                  th:class="'collapse show texto-instantaneo collapse-control-' + ${sol.id}">
+
+                                <span th:text="${#strings.abbreviate(sol.fundamento, 150)}"></span>
+
+                                <a href="#" class="text-decoration-none small fw-bold ms-1"
+                                   data-bs-toggle="collapse"
+                                   th:data-bs-target="'.collapse-control-' + ${sol.id}">
+                                   Leer más
+                                </a>
+                            </span>
+
+                            <span th:id="'completo-' + ${sol.id}"
+                                  th:class="'collapse texto-instantaneo collapse-control-' + ${sol.id}">
+
+                                <span th:text="${sol.fundamento}"></span>
+
+                                <a href="#" class="text-decoration-none small fw-bold text-dark ms-1"
+                                   data-bs-toggle="collapse"
+                                   th:data-bs-target="'.collapse-control-' + ${sol.id}">
+                                   Leer menos
+                                </a>
+                            </span>
+                        </span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 mt-3 mt-md-0 flex-shrink-0">
+
+                    <a th:href="@{'/hechos/detalle/' + ${sol.id_hecho}}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-eye"></i> Ver
+                    </a>
+
+                    <form th:action="@{/hechos/admin/solicitudes/resolver}" method="post" class="d-inline">
+                        <input type="hidden" name="id" th:value="${sol.id}">
+                        <input type="hidden" name="aceptado" value="true">
+                        <button type="submit" class="btn btn-outline-success btn-sm">
+                            <i class="bi bi-check-lg"></i> Aprobar
+                        </button>
+                    </form>
+
+                    <form th:action="@{/hechos/admin/solicitudes/resolver}" method="post" class="d-inline">
+                        <input type="hidden" name="id" th:value="${sol.id}">
+                        <input type="hidden" name="aceptado" value="false">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-x-lg"></i> Rechazar
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(solicitudes)}" class="text-center py-5 text-muted">
+            <i class="bi bi-check2-circle fs-1"></i>
+            <p>No hay solicitudes pendientes.</p>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

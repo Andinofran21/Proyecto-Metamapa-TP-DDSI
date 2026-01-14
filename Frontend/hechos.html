@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaMapa - Visualizar Hechos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="visualizador/landyng/styles.css">
+    <link rel="stylesheet" href="hechos.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+<header>
+    <div><strong>MetaMapa</strong></div>
+    <nav>
+        <a href="visualizador/landyng/landing.html">Inicio</a>
+        <a href="hechos.html" class="active">Visualizar Hechos</a>
+        <a href="#">Subir Información</a>
+        <a href="#" class="btn-small" id="loginBtn">Iniciar Sesión</a>
+    </nav>
+</header>
+
+
+
+<main class="hechos-container">
+    <section id="seccion-mapa-principal" style="margin-bottom: 2rem; padding: 0 15px;">
+    <div id="hechosMapContainer" style="height: 450px; width: 100%; border-radius: 10px; border: 2px solid #004E89; z-index: 1;"></div>
+    </section>
+    <!-- Filtros y búsqueda -->
+    <section class="filtros-section">
+        <div class="filtros-header">
+            <h1>Visualizar Hechos</h1>
+            <p>Explora eventos geolocalizados reportados por la comunidad</p>
+        </div>
+
+        <div class="filtros-controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar hechos...">
+                <button type="button" id="searchBtn">🔍</button>
+            </div>
+
+            <div class="filtro-grupo"> 
+                <label for="tituloFilter">Titulo:</label>
+                <input type="text" id="tituloFilter" placeholder="Buscar por título...">
+            </div>
+
+            <div class="filtro-grupo">
+                <label for="descripcionFilter">Descripción:</label>
+                <input type="text" id="descripcionFilter" placeholder="Buscar por descripción...">
+            </div>
+
+            <div class="filtros-row">
+                <div class="filtro-grupo">
+                    <label for="categoriaFilter">Categoría:</label>
+                    <select id="categoriaFilter">
+                        <option value="">Todas las categorías</option>
+                        <option value="incendio">Incendios</option>
+                        <option value="contaminacion">Contaminación</option>
+                        <option value="desaparicion">Desapariciones</option>
+                        <option value="inundacion">Inundaciones</option>
+                        <option value="deforestacion">Deforestación</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="fechaFilter">Fecha:</label>
+                    <select id="fechaFilter">
+                        <option value="">Cualquier fecha</option>
+                        <option value="hoy">Hoy</option>
+                        <option value="semana">Esta semana</option>
+                        <option value="mes">Este mes</option>
+                        <option value="año">Este año</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="ubicacionFilter">Ubicación:</label>
+                    <select id="ubicacionFilter">
+                        <option value="">Todas las ubicaciones</option>
+                        <option value="argentina">Argentina</option>
+                        <option value="chile">Chile</option>
+                        <option value="peru">Perú</option>
+                        <option value="colombia">Colombia</option>
+                        <option value="mexico">México</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filtros-actions">
+                <button id="limpiarFiltros" class="btn btn-secondary">Limpiar Filtros</button>
+                <button id="aplicarFiltros" class="btn btn-primary">Aplicar Filtros</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalHechos">1,247</div>
+                <div class="stat-label">Total de hechos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="hechosHoy">23</div>
+                <div class="stat-label">Reportados hoy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="categorias">8</div>
+                <div class="stat-label">Categorías</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="paises">12</div>
+                <div class="stat-label">Países</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid de hechos -->
+    <section class="hechos-grid-section">
+        <div class="hechos-header">
+            <h2>Hechos Reportados</h2>
+            <div class="view-controls">
+                <button class="view-btn active" data-view="grid">📊 Grid</button>
+                <button class="view-btn" data-view="list">📋 Lista</button>
+                <button class="view-btn" data-view="map">🗺️ Mapa</button>
+            </div>
+        </div>
+
+        <div class="hechos-grid" id="hechosGrid">
+            <!-- Los hechos se cargarán dinámicamente aquí -->
+        </div>
+
+        <!-- Paginación -->
+        <div class="paginacion">
+            <button class="btn-pag" id="prevPage">← Anterior</button>
+            <div class="paginas">
+                <span class="pagina active">1</span>
+                <span class="pagina">2</span>
+                <span class="pagina">3</span>
+                <span class="pagina">...</span>
+                <span class="pagina">25</span>
+            </div>
+            <button class="btn-pag" id="nextPage">Siguiente →</button>
+        </div>
+    </section>
+</main>
+
+<!-- Modal de Inicio de Sesión -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Iniciar Sesión</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+        </form>
+        <div class="form-footer">
+            <p>¿No tienes cuenta? <a href="#" id="showRegister">Regístrate aquí</a></p>
+            <a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Registro -->
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Crear Cuenta</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="regName">Nombre completo</label>
+                <input type="text" id="regName" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Correo electrónico</label>
+                <input type="email" id="regEmail" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Contraseña</label>
+                <input type="password" id="regPassword" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="regConfirmPassword">Confirmar contraseña</label>
+                <input type="password" id="regConfirmPassword" name="confirmPassword" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+        </form>
+        <div class="form-footer">
+            <p>¿Ya tienes cuenta? <a href="#" id="showLogin">Inicia sesión aquí</a></p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div>
+        <strong>MetaMapa</strong>
+        <p>Proyecto de código abierto para mapeo colaborativo.</p>
+    </div>
+    <div>
+        <a href="visualizador/landyng/landing.html">Inicio</a><br>
+        <a href="hechos.html">Visualizar hechos</a><br>
+        <a href="#" id="footerLoginBtn">Registro / Inicio sesión</a><br>
+    </div>
+    <div>
+        <a>Seguinos:</a><br>
+        <a href="#">Facebook</a><br>
+        <a href="#">Twitter</a><br>
+        <a href="#">Instagram</a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="hechos.js"></script>
+</body>
+</html>

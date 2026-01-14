@@ -1,0 +1,251 @@
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
+
+<head>
+    <th:block th:fragment="extraCss">
+        <link th:href="@{/css/colecciones.css}" rel="stylesheet"/>
+    </th:block>
+</head>
+
+<div th:fragment="contenido">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div th:if="${mensaje != null}"
+                     th:class="'alert alert-' + ${tipoMensaje} + ' alert-dismissible fade show shadow-sm'" role="alert">
+                    <i th:class="${tipoMensaje == 'success'} ? 'bi bi-check-circle-fill me-2' : 'bi bi-exclamation-triangle-fill me-2'"></i>
+                    <span th:text="${mensaje}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="h4 mb-0">Crear Nueva Colección</h2>
+                    </div>
+                    <div class="card-body">
+
+                        <form th:action="@{/colecciones/crear}" th:object="${coleccion}" method="post">
+
+                            <div class="mb-3">
+                                <label for="titulo" class="form-label fw-bold">Título de la Colección</label> <span class="text-danger">*</span>
+                                <input type="text" class="form-control" id="titulo" th:field="*{titulo}"
+                                       th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'"
+                                       placeholder="Ej: Incendios en Córdoba 2025" required >
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+                                <div class="form-text" th:unless="${#fields.hasErrors('titulo')}">Debe ser un título descriptivo y único.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label fw-bold">Descripción</label> <span class="text-danger">*</span>
+                                <textarea class="form-control" id="descripcion" th:field="*{descripcion}"
+                                          rows="4" placeholder="Describa el propósito y detalle de esta colección..." required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="algoritmo" class="form-label fw-bold">Algoritmo de Consenso</label>
+                                <select class="form-select" id="algoritmo" th:field="*{algoritmoDeConsenso}">
+                                    <option value="" disabled selected>Seleccione un algoritmo...</option>
+                                    <option value="">Ninguno</option>
+                                    <option th:each="algoritmo : ${algoritmosDeConsenso}"
+                                            th:value="${algoritmo}"
+                                            th:text="#{ 'algoritmo.' + ${algoritmo} }"></option>
+                                </select>
+                                <div class="form-text">Determina qué hechos se mostrarán en la navegación curada.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Fuentes de Datos</label> <span class="text-danger">*</span>
+                                <p class="text-muted small mb-2">Selecciona las fuentes de las cuales esta colección extraerá información.</p>
+
+                                <div class="dropdown" id="dropdownFuentesContainer">
+                                    <button class="form-select text-start bg-white w-100 d-flex justify-content-between align-items-center"
+                                            type="button"
+                                            id="dropdownFuentesBtn"
+                                            data-bs-toggle="dropdown"
+                                            data-bs-auto-close="outside"
+                                            aria-expanded="false"
+                                            th:classappend="${#fields.hasErrors('fuentesAsociadas')} ? 'is-invalid'">
+
+                                        <span id="dropdownFuentesText" class="text-muted text-truncate">Seleccionar fuentes...</span>
+
+                                    </button>
+
+                                    <div class="dropdown-menu w-100 shadow p-0" aria-labelledby="dropdownFuentesBtn" style="max-height: 250px; overflow-y: auto;">
+
+                                        <div th:if="${#lists.isEmpty(fuentesDisponibles)}" class="p-3 text-center text-muted small">
+                                            <i class="bi bi-exclamation-circle"></i> No hay fuentes disponibles.
+                                        </div>
+
+                                        <div th:unless="${#lists.isEmpty(fuentesDisponibles)}" class="list-group list-group-flush">
+
+                                            <label class="list-group-item list-group-item-action d-flex gap-2 align-items-center px-3 py-2"
+                                                   th:each="fuente : ${fuentesDisponibles}"
+                                                   style="cursor: pointer;">
+
+                                                <input class="form-check-input flex-shrink-0 my-0 fuente-checkbox"
+                                                       type="checkbox"
+                                                       th:field="*{fuentesAsociadas}"
+                                                       th:value="${fuente.id}"
+                                                       th:data-label="${fuente.fuente}"
+                                                       onchange="actualizarTextoDropdown()">
+
+                                                <span class="small flex-grow-1" th:text="${fuente.fuente}">Nombre Fuente</span>
+
+                                                <span class="badge bg-light text-secondary border" style="font-size: 0.65rem;"
+                                                      th:text="${fuente.tipoFuente}">TIPO</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('fuentesAsociadas')}" th:errors="*{fuentesAsociadas}"></div>
+                            </div>
+
+
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold" > Criterios de Pertenencia </label>
+                                <p class="text-muted small">Agrega reglas para filtrar qué hechos formarán parte de esta colección automáticamente.</p>
+
+                                <div id="criterios-container" class="d-flex flex-column gap-3 mb-3">
+                                </div>
+
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCriterio">
+                                    <i class="bi bi-plus-circle"></i> Agregar Criterio
+                                </button>
+                            </div>
+
+                            <div class="modal fade" id="modalCriterio" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Nuevo Criterio</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                                <label class="form-label">Tipo de Criterio</label>
+                                                <select class="form-select" id="selectTipoCriterio" onchange="mostrarCamposCriterio()">
+                                                    <option value="">Seleccione...</option>
+                                                    <option th:each="tipo : ${tiposCriterio}"
+                                                            th:value="${tipo}"
+                                                            th:text="${tipo}"></option>
+                                                </select>
+                                            </div>
+
+                                            <div id="campos-dinamicos">
+                                                <div class="campo-criterio d-none" data-tipo="CATEGORIA">
+                                                    <label class="form-label">Categoría</label>
+                                                    <label>
+                                                        <select class="form-select input-criterio" data-name="idCategoria">
+                                                            <option th:each="cat : ${categoriasDisponibles}"
+                                                                    th:value="${cat.id}"
+                                                                    th:text="${cat.nombre}"> </option>
+                                                        </select>
+                                                    </label>
+                                                </div>
+
+                                                <div class="campo-criterio d-none" data-tipo="FECHA">
+                                                    <div class="mb-2">
+                                                        <label class="form-label">Desde</label>
+                                                        <label>
+                                                            <input type="datetime-local" class="form-control input-criterio" data-name="desde">
+                                                        </label>
+                                                    </div>
+                                                    <div>
+                                                        <label class="form-label">Hasta</label>
+                                                        <label>
+                                                            <input type="datetime-local" class="form-control input-criterio" data-name="hasta">
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="campo-criterio d-none" data-tipo="TITULO DESCRIPCION">
+                                                    <label class="form-label">Texto a buscar</label>
+                                                    <input type="text" class="form-control input-criterio" data-name="texto">
+                                                </div>
+
+                                                <div class="campo-criterio d-none" data-tipo="UBICACION">
+                                                    <div class="row">
+                                                        <div class="col">
+                                                            <label class="form-label">Latitud</label>
+                                                            <label>
+                                                                <input type="number" step="any" class="form-control input-criterio" data-name="latitud">
+                                                            </label>
+                                                        </div>
+                                                        <div class="col">
+                                                            <label class="form-label">Longitud</label>
+                                                            <label>
+                                                                <input type="number" step="any" class="form-control input-criterio" data-name="longitud">
+                                                            </label>
+                                                        </div>
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Provincia</label>
+                                                            <select class="form-select input-criterio" data-name="provincia">
+                                                                <option value="">Todas / Ninguna</option>
+                                                                <option th:each="p : ${provinciasDisponibles}"
+                                                                        th:value="${p}"
+                                                                        th:text="${p}">
+                                                                    Buenos Aires
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                            <button type="button" class="btn btn-primary" onclick="agregarCriterio()">Agregar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <a th:href="@{/colecciones}" class="btn btn-secondary">Cancelar</a>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-save"></i> Crear Colección
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--cumple la función de ser un plano o molde reutilizable para crear nuevas filas de criterios dinámicamente.-->
+    <template id="template-row-criterio">
+        <div class="card border-start border-4 border-info criterion-row">
+            <div class="card-body d-flex justify-content-between align-items-center py-2">
+                <div>
+                    <strong class="display-tipo me-2 badge bg-info text-dark"></strong>
+                    <span class="display-detalle text-muted"></span>
+
+                    <input type="hidden" class="field-tipo" name="">
+                    <input type="hidden" class="field-idCategoria" name="">
+                    <input type="hidden" class="field-titulo" name="">
+                    <input type="hidden" class="field-descripcion" name="">
+                    <input type="hidden" class="field-desde" name="">
+                    <input type="hidden" class="field-hasta" name="">
+                    <input type="hidden" class="field-latitud" name="">
+                    <input type="hidden" class="field-longitud" name="">
+                    <input type="hidden" class="field-provincia" name="">
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="removerCriterio(this)"> X
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <th:block th:fragment="extraJs">
+        <script th:src="@{/js/colecciones/form-criterios.js}"></script>
+    </th:block>
+
+</div>
+</html>

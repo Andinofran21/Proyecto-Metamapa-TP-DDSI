@@ -1,0 +1,164 @@
+<html th:replace="~{layout/base :: html}" lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<head>
+    <th:block th:fragment="extraCss">
+        <link rel="stylesheet" th:href="@{/css/detalle-hecho.css}">
+    </th:block>
+</head>
+
+<main class=" container my-4 flex-grow-1">
+
+    <div th:fragment="contenido" class="detalle-container">
+        <div class="back-section">
+            <a th:href="@{${backUrl}}" class="back-btn" th:text="${backText}">
+                ← Volver
+            </a>
+        </div>
+
+        <article class="hecho-detalle center" id="hechoDetalle" th:if="${hecho != null}">
+            <div class="hecho-portada-container position-relative" style="background-color: #eee; min-height: 400px;">
+
+                <div th:if="${hecho.archivosMultimedia != null and !hecho.archivosMultimedia.isEmpty()}"
+                     id="carouselHecho" class="carousel slide" data-bs-ride="carousel">
+
+                    <div class="carousel-inner">
+                        <div th:each="media, stat : ${hecho.archivosMultimedia}"
+                             class="carousel-item"
+                             th:classappend="${stat.index == 0} ? 'active'">
+
+                            <img th:if="${#strings.startsWith(media.tipoArchivo, 'image/')}"
+                                 th:src="${media.rutaArchivo}"
+                                 class="d-block w-100 hecho-imagen-principal"
+                                 style="height: 400px; object-fit: cover;"
+                                 th:alt="${hecho.titulo}">
+
+                            <video th:if="${#strings.startsWith(media.tipoArchivo, 'video/')}"
+                                   th:src="${media.rutaArchivo}"
+                                   controls
+                                   class="d-block w-100 hecho-imagen-principal"
+                                   style="height: 400px; background: black;"></video>
+                        </div>
+                    </div>
+
+                    <button th:if="${hecho.archivosMultimedia.size() > 1}" class="carousel-control-prev" type="button" data-bs-target="#carouselHecho" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button th:if="${hecho.archivosMultimedia.size() > 1}" class="carousel-control-next" type="button" data-bs-target="#carouselHecho" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+
+                <div th:if="${hecho.archivosMultimedia == null or hecho.archivosMultimedia.isEmpty()}">
+                    <img th:src="@{/images/landing/mapa.png}"
+                         alt="Sin imagen disponible"
+                         class="hecho-imagen-principal d-block w-100"
+                         style="height: 400px; object-fit: cover; opacity: 0.8;"/>
+                </div>
+            </div>
+
+            <div class="hecho-contenido">
+                <div class="hecho-header">
+                    <div>
+                        <span class="hecho-categoria" th:text="${hecho.categoria}">Categoría</span>
+                        <h1 class="hecho-titulo" th:text="${hecho.titulo}">Título del Hecho</h1>
+                    </div>
+                </div>
+
+                <div class="hecho-meta">
+                    <div class="meta-item">
+                        <span class="icon">📍</span>
+                        <span th:text="${hecho.ubicacion != null and hecho.ubicacion.provincia != null ? hecho.ubicacion.provincia : 'Ubicación desconocida'}">Ubicación</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="icon">📅</span>
+                        <span th:text="${hecho.fechaAcontecimiento != null ? #temporals.format(hecho.fechaAcontecimiento, 'dd/MM/yyyy HH:mm') : 'Fecha no disponible'}">Fecha</span>
+                    </div>
+
+                    <div class="meta-item">
+                        <span class="icon">📰</span>
+                        <span>
+                            Fuente: <span th:text="${hecho.origen.fuente}"> Fuente</span>
+                            - Tipo de fuente: <span th:text="${hecho.origen.tipoFuente}">) Tipo</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="hecho-descripcion" th:text="${hecho.descripcion}">
+                    Descripción del hecho.
+                </div>
+
+                <div class="hecho-acciones">
+                    <a class="btn-accion btn-compartir" th:href="@{/hechos/compartir/{id}(id=${hecho.id})}">
+                        📤 Compartir
+                    </a>
+                    <button type="button" class="btn-accion btn-reportar" data-bs-toggle="modal" data-bs-target="#modalSolicitudEliminacion" th:attr="data-hecho-id=${hecho.id}">
+                        🚨 Solicitar Eliminación
+                    </button>
+                    <a class="btn-accion"
+                       th:href="@{/hechos/mapa(hechoId=${hecho.id})}"
+                       style="background-color: #90CAF9; color: #0D47A1; border: 2px solid #42A5F5; display: flex; align-items: center; gap: 5px;">
+                        <i class="bi bi-map-fill" style="font-size: 1.2rem;"></i>
+                        🗺️ Ver en Mapa
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <div th:if="${hecho == null}" class="loading">
+            <h3>❌ Hecho no encontrado</h3>
+            <a th:href="@{/hechos/mapa.html}" class="back-btn">Volver a Hechos</a>
+            <span class="material-symbols-outlined">arrow_circle_left </span>Volver a Hechos
+        </div>
+
+        <div class="modal fade" id="modalSolicitudEliminacion" tabindex="-1" aria-labelledby="modalSolicitudEliminacionLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalSolicitudEliminacionLabel">Solicitar Eliminación de Hecho</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-info mb-3">
+                            <strong>Título:</strong> <span th:text="${hecho.titulo}"></span>
+                        </div>
+
+                        <div id="alertMessage" class="alert d-none" role="alert"></div>
+
+                        <form id="formSolicitudEliminacion" th:action="@{/hechos/solicitar-eliminacion}" th:object="${solicitud}" method="post">
+                            <input type="hidden" th:field="*{id_hecho}" th:value="${hecho.id}">
+
+                            <div class="mb-3">
+                                <label for="fundamento" class="form-label">Fundamento de la Eliminación</label>
+                                <textarea class="form-control"
+                                          id="fundamento"
+                                          th:field="*{fundamento}"
+                                          rows="8"
+                                          placeholder="Describe detalladamente por qué debe eliminarse este hecho. Mínimo 500 caracteres."
+                                          required></textarea>
+                                <div class="form-text">
+                                    <span id="charCount" class="text-danger">0 caracteres</span> / 500 mínimo
+                                </div>
+                                <div class="invalid-feedback">
+                                    El fundamento debe tener al menos 500 caracteres
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-danger" id="btnEnviarSolicitud">Enviar Solicitud</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script th:src="@{/js/solicitud-eliminacion.js}"></script>
+
+    </div> </main>
+</body>
+</html>

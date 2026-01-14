@@ -1,0 +1,41 @@
+<div th:fragment="alert">
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+
+        <div th:if="${mensaje != null}"
+             id="systemToast"
+             class="toast align-items-center border-0 shadow-lg fade"
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true"
+             data-bs-delay="4000"
+             data-bs-autohide="true">
+
+            <div class="d-flex"
+                 th:classappend="${tipoMensaje == 'success'} ? 'bg-success text-white' :
+                                    (${tipoMensaje == 'danger'} ? 'bg-danger text-white' : 'bg-primary text-white')">
+
+                <div class="toast-body d-flex align-items-center gap-2">
+                        <span class="material-icons-outlined fs-5"
+                              th:text="${tipoMensaje == 'success'} ? 'check_circle' :
+                                      (${tipoMensaje == 'danger'} ? 'error_outline' : 'info')">
+                        </span>
+
+                    <span class="fw-medium" th:text="${mensaje}">Mensaje</span>
+                </div>
+
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script th:if="${mensaje != null}">
+        document.addEventListener('DOMContentLoaded', function () {
+            var toastEl = document.getElementById('systemToast');
+            if (toastEl) {
+                // Bootstrap detecta automáticamente los atributos data-bs-delay
+                var toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            }
+        });
+    </script>
+</div>

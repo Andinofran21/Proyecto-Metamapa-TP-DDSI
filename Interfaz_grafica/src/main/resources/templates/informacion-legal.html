@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Información Legal - MetaMapa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Copia los estilos de .general-background aquí */
+        body {
+            background-image: url('/images/landing/mapa2.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        main {
+            background-color: rgba(255, 255, 255, 0.92);
+            flex: 1;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<div th:replace="~{layout/fragments/header2 :: header}"></div>
+<div th:fragment="contenido">
+
+    <main class="container my-5 p-4 bg-white rounded shadow-sm" style="max-width: 900px;" bg-light>
+        <h1 class="text-center mb-4" style="color: var(--color-primario);">Información Legal</h1>
+        <p class="text-end text-muted" style="font-size: 0.9rem;">Última actualización: Octubre 2025</p>
+
+        <section>
+            <h2 style="color: var(--color-primario); font-size: 1.3rem;">1. Naturaleza del Proyecto</h2>
+            <p>
+                MetaMapa es una plataforma de <strong>mapeo colaborativo de código abierto</strong>, destinada a visibilizar hechos sociales,
+                ambientales o de interés público aportados por la comunidad. Su finalidad es informativa y educativa,
+                sin fines de lucro ni afiliaciones políticas o comerciales.
+            </p>
+        </section>
+
+        <section>
+            <h2 style="color: var(--color-primario); font-size: 1.3rem;">2. Publicación y Uso de la Información</h2>
+            <p>
+                Los hechos publicados provienen de aportes voluntarios de personas usuarias o de fuentes públicas verificables.
+                MetaMapa no garantiza la veracidad, exactitud ni actualidad de todos los datos publicados.
+                El equipo de desarrollo podrá moderar, editar o eliminar información que infrinja la ley,
+                vulnere derechos de terceros o contenga datos personales sensibles.
+            </p>
+        </section>
+
+        <section>
+            <h2 style="color: var(--color-primario); font-size: 1.3rem;">3. Responsabilidad sobre los Contenidos</h2>
+            <p>
+                Cada usuario o entidad que aporte información es responsable del contenido que publica.
+                MetaMapa y sus desarrolladores no asumen responsabilidad legal por daños o perjuicios derivados
+                del uso o interpretación de los datos disponibles.
+            </p>
+        </section>
+
+        <section>
+            <h2 style="color: var(--color-primario); font-size: 1.3rem;">4. Privacidad y Protección de Datos</h2>
+            <p>
+                MetaMapa respeta la privacidad de las personas usuarias.
+                No se requiere registro para visualizar información y no se recolectan datos personales de visitantes.
+                En los aportes anónimos, la ubicación o metadatos se utilizan únicamente con fines de visualización y análisis público.
+            </p>
+        </section>
+
+        <section>
+            <h2 style="color: var(--color-primario); font-size: 1.3rem;">5. Propiedad Intelectual y Licencia</h2>
+            <p>
+                El código de MetaMapa se distribuye bajo una <strong>licencia de software libre</strong> (como MIT o GPLv3),
+                lo que permite su uso, modificación y redistribución conforme a los términos de dicha licencia.
+                Los contenidos aportados por la comunidad pueden estar sujetos a derechos de autor o licencias específicas,
+                que deben respetarse según corresponda.
+            </p>
+        </section>
+
+        <section>
+            <h2 style="color: var(--color-primario); font-size: 1.3rem;">6. Solicitudes y Contacto</h2>
+            <p>
+                Cualquier persona puede solicitar la eliminación o corrección de información errónea, ofensiva o que vulnere derechos,
+                mediante el formulario disponible en la sección
+                <a th:href="@{/hechos/eliminar}" style="color: var(--color-secundario); font-weight: 500;">
+                    Solicitud de eliminación de hecho
+                </a>.
+            </p>
+        </section>
+    </main>
+    <!-- Footer -->
+    <div th:replace="~{layout/fragments/footer :: footer}"></div>
+
+</div>
+</body>
+</html>

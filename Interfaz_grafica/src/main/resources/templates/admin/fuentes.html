@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:fragment="extraCss">
+    </th:block>
+</head>
+
+<body>
+<div th:fragment="contenido" class="container py-5">
+
+    <div class="row">
+        <div class="col-md-8">
+            <h3 class="mb-3">Fuentes Registradas</h3>
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Acción</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="fuente : ${fuentes}">
+                            <td th:text="${fuente.id}">1</td>
+                            <td th:text="${fuente.nombre}" class="fw-bold">Fuente</td>
+                            <td><span class="badge bg-secondary" th:text="${fuente.tipo}">API</span></td>
+                            <td>
+                                <form th:action="@{/hechos/admin/fuentes/eliminar}" method="post">
+                                    <input type="hidden" name="id" th:value="${fuente.id}">
+                                    <button class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar fuente?')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <h3 class="mb-3">Nueva Fuente</h3>
+            <div class="card shadow-sm border-0 bg-light">
+                <div class="card-body">
+                    <form th:action="@{/hechos/admin/fuentes/crear}" method="post" th:object="${nuevaFuente}">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Fuente</label>
+                            <select class="form-select" name="tipo">
+                                <option value="API">API Externa</option>
+                                <option value="CSV">Archivo CSV</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">URL Base / Config</label>
+                            <input type="text" class="form-control" name="urlBase">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="bi bi-plus-circle"></i> Guardar Fuente
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

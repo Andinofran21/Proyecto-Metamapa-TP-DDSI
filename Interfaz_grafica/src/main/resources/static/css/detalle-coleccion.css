@@ -1,0 +1,136 @@
+/*
+ * Estilos para /css/detalle-coleccion.css
+ * Inspirado en el estilo de detalle-hecho que solicitaste.
+ */
+
+/* Contenedor principal de la página */
+.detalle-container {
+    background: transparent;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* A. DETALLE DE LA COLECCIÓN */
+.coleccion-detalle {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    margin-bottom: 3rem;
+}
+
+/* Imagen principal grande */
+.coleccion-imagen-principal {
+    width: 100%;
+    height: 350px; /* Altura media, puedes ajustarla */
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+/* Contenido (título, descripción) */
+.coleccion-contenido {
+    padding: 2rem 2.5rem;
+}
+
+.coleccion-header {
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+}
+
+.coleccion-titulo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    margin: 1rem 0;
+    line-height: 1.3;
+}
+
+.coleccion-meta {
+    display: flex;
+    gap: 1.5rem;
+    color: #555;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.coleccion-descripcion {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #333;
+}
+
+/* B. FILTROS PARA HECHOS */
+.filtros-section {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+}
+
+.filtro-label{
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+/* C. LISTA DE HECHOS (Usa hechos.css, pero podemos unificar) */
+/* Los estilos para .hechos-grid y .hecho-card ya deberían estar en tu
+  CSS global o en un 'hechos.css' importado.
+  Si no, puedes tomar los estilos de 'Frontend/hechos.css'
+  y adaptarlos aquí.
+*/
+
+/* (Estilos de .hecho-card adaptados de tu Frontend/hechos.css) */
+.hechos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.hecho-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hecho-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15) !important;
+}
+
+.hecho-categoria {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: var(--color-resaltado, #FFD23F);
+    color: var(--color-texto, #2B2B2B);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.hecho-titulo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-texto, #2B2B2B);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.hecho-descripcion {
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.hecho-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #888;
+}

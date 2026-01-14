@@ -1,0 +1,67 @@
+<!--<!DOCTYPE html>-->
+<!--<html th:replace="~{layout/base :: html}" lang= "es" xmlns:th="http://www.thymeleaf.org">-->
+
+<!--<head>-->
+<!--    <th:block th:fragment="extraCss">-->
+<!--    </th:block>-->
+<!--</head>-->
+
+<!--<body>-->
+<!--    <main th:fragment="contenido" class="container py-4">-->
+<!--        <div class="row justify-content-center">-->
+<!--            <div class="col-lg-8 col-md-10">-->
+<!--                <div class="card shadow p-4">-->
+<!--                    <h1 class="mb-4 text-center">Solicitud de Eliminación de Hecho</h1>-->
+<!--    -->
+<!--                    <div class="alert alert-info mb-4" th:if="${hecho != null}">-->
+<!--                        <div class="mb-0"><strong>Título:</strong> <span th:text="${hecho.titulo}"></span></div>-->
+<!--                    </div>-->
+<!--    -->
+<!--                    <div th:if="${mensaje}"-->
+<!--                         th:class="${tipoMensaje == 'success'} ? 'alert alert-success' : 'alert alert-danger'"-->
+<!--                         th:text="${mensaje}"></div>-->
+<!--    -->
+<!--                    <form th:action="@{/hechos/solicitar-eliminacion}" th:object="${solicitud}" method="post">-->
+<!--                        <input type="hidden" th:field="*{id_hecho}" th:value="${hecho?.id}" />-->
+<!--    -->
+<!--                        <div class="mb-3">-->
+<!--                            <label for="fundamento" class="form-label">Fundamento de la Eliminación</label>-->
+<!--                            <textarea class="form-control"-->
+<!--                                      id="fundamento"-->
+<!--                                      th:field="*{fundamento}"-->
+<!--                                      rows="8"-->
+<!--                                      placeholder="Describe detalladamente por qué debe eliminarse. Mínimo 500 caracteres."-->
+<!--                                      required-->
+<!--                                      minlength="500">-->
+<!--                            </textarea>-->
+<!--                            <div class="form-text">-->
+<!--                                <span id="charCount" class="text-danger">0 caracteres</span>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--    -->
+<!--                        <div class="d-flex justify-content-between">-->
+<!--                            <a th:href="@{/hechos}" class="btn btn-secondary">Cancelar</a>-->
+<!--                            <button type="submit" class="btn btn-danger">Enviar Solicitud</button>-->
+<!--                        </div>-->
+<!--                    </form>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </main>-->
+<!--    -->
+<!--    <script>-->
+<!--        const fundamento = document.getElementById('fundamento');-->
+<!--        const charCount = document.getElementById('charCount');-->
+<!--        if (fundamento && charCount) {-->
+<!--            const updateCount = () => {-->
+<!--                const n = fundamento.value.length;-->
+<!--                charCount.textContent = n + ' caracteres';-->
+<!--                charCount.classList.toggle('text-success', n >= 500);-->
+<!--                charCount.classList.toggle('text-danger', n < 500);-->
+<!--            };-->
+<!--            fundamento.addEventListener('input', updateCount);-->
+<!--            updateCount();-->
+<!--        }-->
+<!--    </script>-->
+<!--    </body>-->
+<!--    </html>-->

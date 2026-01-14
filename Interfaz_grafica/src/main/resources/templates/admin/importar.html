@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:fragment="extraCss">
+    </th:block>
+</head>
+
+<body>
+<div th:fragment="contenido" class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3><i class="bi bi-file-earmark-spreadsheet"></i> Importación </h3>
+                </div>
+                <div class="card-body p-5">
+                    <p class="text-muted text-center mb-4">
+                        Podes cargar archivos CSV con más de 10.000 registros.
+                    </p>
+
+                    <form th:action="@{/hechos/admin/importar}" method="post" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Archivo CSV</label>
+                            <input type="file" name="file" class="form-control form-control-lg" accept=".csv" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Subir Archivo</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

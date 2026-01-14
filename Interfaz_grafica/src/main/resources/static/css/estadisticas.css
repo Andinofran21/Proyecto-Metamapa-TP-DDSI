@@ -1,0 +1,86 @@
+/* Estilos para las tarjetas del dashboard.
+Se importa en el <head> de los archivos de estadísticas.
+*/
+
+.stat-card-simple {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Sombra más suave */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stat-card-simple h3 {
+    color: #004E89; /* --color-primario */
+    border-bottom: 2px solid #f4f4f4;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600; /* Título más fuerte */
+}
+
+/* Estilo para los cuadros de "Categoría con más hechos" y "Spam" */
+.stat-card-simple .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2B2B2B; /* --color-gris-oscuro */
+}
+
+.stat-card-simple p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card-simple .stat-label { /* Para "Total Solicitudes:" */
+    font-weight: 500;
+    display: inline-block;
+    min-width: 140px; /* Ancho fijo para alinear */
+}
+
+/* Estilos para las tablas */
+.table-responsive-sm {
+    border-radius: 8px;
+    overflow: hidden; /* Para que los bordes redondeados se apliquen a la tabla */
+}
+
+.card-content-wrapper {
+    flex-grow: 1; /* Esto empuja el "Ver más..." al fondo */
+}
+
+/* Estilos para los botones "Ver más..." */
+.stat-card-simple .btn-link {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Centra el contenido de los cards de la derecha cuando no hay tablas */
+.stat-card-simple .h-100 {
+    height: 100%;
+}
+
+/*css para estadisticas spam*/
+.stat-card-simple .stat-spam-label {
+    font-size: 2rem;      /* Tamaño del label (ej: "Total solicitudes") */
+    color: #2B2B2B;       /* Color gris (muted) */
+    margin-bottom: 0.25rem; /* Pequeño espacio debajo del label */
+    font-weight: 500;
+}
+
+.stat-card-simple .stat-spam-value {
+    font-size: 1.8rem;      /* Tamaño del número (ej: "100") */
+    font-weight: 700;       /* Bold */
+    color: var(--color-gris-oscuro); /* Color principal */
+    line-height: 1.1;
+    margin-bottom: 0;
+}
+
+.stat-card-simple .stat-spam-value-percent {
+    font-size: 1.8rem;        /* Tamaño para el porcentaje (ej: "50%") */
+    font-weight: 700;
+    color: var(--color-gris-oscuro); /* Color primario para destacarlo */
+    line-height: 1.1;
+    margin-bottom: 0;
+}

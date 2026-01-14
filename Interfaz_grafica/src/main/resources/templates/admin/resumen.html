@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:fragment="extraCss">
+    <style>
+      .dashboard-card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+      }
+      .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      }
+      .card-icon {
+        font-size: 3rem;
+        opacity: 0.8;
+      }
+      .card-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+      }
+      .card-label {
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      /* Colores específicos */
+      .card-hechos { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+      .card-fuentes { background: linear-gradient(135deg, #2af598 0%, #009efd 100%); color: white; }
+      .card-solicitudes { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #5a5a5a; }
+    </style>
+  </th:block>
+</head>
+
+<body>
+<div th:fragment="contenido" class="container py-5">
+
+  <div class="mb-5 text-center">
+    <h2 class="fw-bold text-dark"><i class="bi bi-speedometer2"></i> Panel de Control</h2>
+    <p class="text-muted">Resumen del sistema</p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+
+    <div class="col-md-4">
+      <div class="card dashboard-card card-hechos h-100">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+          <div>
+            <div class="card-label">Total Hechos</div>
+            <div class="card-number" th:text="${resumen.cantidadHechos}">0</div>
+            <small class="text-white-50">Registrados en el sistema</small>
+          </div>
+          <div class="card-icon">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-end">
+          <a th:href="@{/hechos/mapa}" class="text-white text-decoration-none small">Ver mapa de hechos <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card dashboard-card card-fuentes h-100">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+          <div>
+            <div class="card-label">Fuentes Activas</div>
+            <div class="card-number" th:text="${resumen.cantidadFuentes}">0</div>
+            <small class="text-white-50">Orígenes de datos</small>
+          </div>
+          <div class="card-icon">
+            <i class="bi bi-hdd-network"></i>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-end">
+          <a th:href="@{/hechos/admin/fuentes}" class="text-white text-decoration-none small">Gestionar <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card dashboard-card card-solicitudes h-100">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+          <div>
+            <div class="card-label text-white">Solicitudes Pendientes</div>
+            <div class="card-number text-white" th:text="${resumen.cantidadSolicitudesPendientes}">0</div>
+            <small class="text-white-50">Requieren moderación</small>
+          </div>
+          <div class="card-icon text-danger">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-end">
+          <a th:href="@{/hechos/admin/solicitudes}" class="text-white text-decoration-none small">Resolver <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

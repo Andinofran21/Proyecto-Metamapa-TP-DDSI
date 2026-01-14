@@ -1,0 +1,377 @@
+/*:root {
+    --color-primario: #004E89;
+    --color-secundario: #00A676;
+    --color-resaltado: #FFD23F;
+    --color-gris-claro: #F4F4F4;
+    --color-gris-oscuro: #2B2B2B;
+}*/
+
+/* 1. Variables (Design Tokens) */
+:root {
+    /* Color principal de la marca */
+    --color-primario: #004E89;
+    --color-secundario: #2e7d32;
+    --color-resaltado: #FFD23F;
+
+    --color-hover-primario: #007bff; /* Un tono más oscuro de tu primario */
+    --color-hover-secundario: #1b5e20; /* Un tono más oscuro de tu secundario */
+
+    /* Colores de Estado*/
+    --color-danger: #d32f2f;       /* Rojo Material para eliminar */
+    --color-danger-bg: #ffebee;    /* Fondo rojo suave para hover */
+    --color-hover-danger: #c62828;
+    --color-warning: #f57c00;      /* Naranja para editar/advertencia */
+    --color-hover-warning: #ef6c00;
+
+    /* Paleta neutral */
+    --color-fondo: #f8f9fa;         /* (Era #f8f9fa, un gris muy claro) */
+    --color-fondo-componente: #ffffff; /* (Blanco para tarjetas, navbar, etc.) */
+    --color-texto: #2B2B2B;         /* (Tu gris oscuro) */
+    --color-texto-secundario: #5f6368; /* (Gris medio para links) */
+    --color-borde: #dadce0;
+
+    /* Fuentes y Bordes */
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --borde-radio: 8px; /* Un poco más redondeado para modernizar */
+    --shadow-sm: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Estilos generales */
+
+
+html, body {
+    height: 100%;
+}
+
+/* 2. Estilos Globales (reseteo y body) */
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 0;
+
+    /* Configuración para layout de "sticky footer" */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    /* Necesario para que el pseudo-elemento se posicione relativo a esto */
+    position: relative;
+}
+
+/* Pseudo-elemento para la imagen de fondo con opacidad */
+body::before {
+    content: "";
+    position: fixed; /* Fijo: no se mueve al hacer scroll, da efecto de profundidad */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* RUTA CLAVE: Subimos un nivel (..) para salir de css/ y entramos a images/ */
+    /* Asegúrate de que la imagen 'mapa2.png' esté en esta ruta exacta */
+    background-image: url('../images/landing/mapa2.png');
+
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    /* cover: Cubre toda la pantalla. */
+    background-size: cover;
+
+    /* UX: Opacidad baja para que sea una textura sutil y el texto se lea bien */
+    opacity: 0.15; /* Ajusta entre 0.1 y 0.3 según tu gusto */
+
+    z-index: -1; /* Se coloca DETRÁS de todo el contenido */
+    pointer-events: none; /* Permite hacer click a través de él */
+}
+
+/* El contenido principal crece para empujar el footer hacia abajo */
+main {
+    flex: 1;
+    /*padding-top: 2rem; !* Añade espacio debajo del header *!
+    padding-bottom: 2rem; !* Añade espacio encima del footer *!*/
+}
+
+a {
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-secundario);
+    text-decoration: none;
+}
+
+
+
+/* 3. Componentes Genéricos (Botones, Tarjetas)
+/* ----------------------------------------------- */
+
+/* Estilos base de botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Espacio entre icono y texto */
+    padding: 0.5rem 1.2rem;
+    border-radius: 10px; /* Pill shape (Material 3) */
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.25px;
+    border: 1px solid transparent;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+.btn-primary {
+    background-color: var(--color-primario);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--color-hover-primario); /* Un tono más oscuro de tu primario */
+    color: white;
+}
+
+/* // TODO ver si cambiar
+.btn-primary {
+    color: var(--color-primario);
+    background: transparent;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+}
+.btn-primary:hover {
+    background-color: rgba(0, 78, 137, 0.08);
+    color: var(--color-hover-primario);
+}*/
+
+/* NUEVO: Movido desde landing.css para que sea un componente global.
+*/
+.btn-secondary {
+    background: white;
+    border: 2px solid var(--color-primario);
+    color: var(--color-primario);
+    border-radius: 5px;
+}
+.btn-secondary:hover {
+    background: var(--color-fondo); /* Un leve color al pasar el cursor */
+    color: var(--color-hover-primario);
+}
+
+/* --- BOTÓN PRINCIPAL (Crear / Agregar / Guardar) --- */
+.btn-create {
+    background-color: var(--color-secundario);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+.btn-create:hover {
+    background-color: var(--color-hover-secundario);
+    box-shadow: var(--shadow-md);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* EDITAR (Amarillo/Naranja) */
+.btn-edit {
+    background-color: var(--color-warning);
+    color: white;
+    box-shadow: var(--shadow-sm);
+    border: none; /* Aseguramos que no tenga borde de Bootstrap */
+}
+
+.btn-edit:hover {
+    background-color: var(--color-hover-warning);
+    box-shadow: var(--shadow-md);
+    color: white;
+    transform: translateY(-1px); /* Efecto de elevación */
+}
+
+.btn-edit:active {
+    transform: translateY(0); /* Efecto de pulsación */
+    box-shadow: var(--shadow-sm);
+}
+
+/* ELIMINAR (Rojo) */
+.btn-delete {
+    background-color: var(--color-danger);
+    color: white;
+    box-shadow: var(--shadow-sm);
+    border: none;
+}
+
+.btn-delete:hover {
+    background-color: var(--color-hover-danger);
+    box-shadow: var(--shadow-md);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-delete:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- BOTONES ICONO ---
+   Para acciones dentro de tablas o tarjetas (Editar, Eliminar) */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Círculo perfecto */
+    background: transparent;
+    border: none;
+    transition: background-color 0.2s;
+    color: var(--color-texto-secundario);
+    padding: 0;
+}
+/* Variantes de botones icono */
+.btn-icon-edit:hover {
+    background-color: rgba(0, 78, 137, 0.1); /* Primario muy suave */
+    color: var(--color-warning);
+}
+
+.btn-icon-delete:hover {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.btn-icon-view:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--color-texto);
+}
+
+/* Fix para alineación de iconos Material */
+.material-icons-outlined, .material-icons {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1;
+}
+
+/* Botón de Login específico */
+.btn-login {
+    background: var(--color-primario);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: var(--borde-radio);
+    text-decoration: none;
+}
+.btn-login:hover {
+    background-color: var(--color-hover-primario);
+    color: white;
+    text-decoration: none;
+}
+
+.card {
+    background-color: var(--color-fondo-componente);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--borde-radio);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Sombra más sutil */
+    height: 100%; /* Ayuda a alinear tarjetas en grids */
+}
+
+.card-title {
+    /* Tu estilo para truncar a 2 líneas */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-primario);
+}
+
+.card-description {
+    color: var(--color-texto-secundario);
+    font-size: 1.1rem;
+    line-height: 1.7;
+
+    /* Truncar a 3 líneas con elipsis (...) */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+/*!*TODO VERIFICAR CUAL QUEDA MEJOR*!
+.class bodyLanding {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+}*/
+
+
+/* 4. Layout (Header/Navbar y Footer)
+/* ----------------------------------------------- */
+
+/* HEADER / NAVBAR */
+/* Tus estilos .navbar-custom son overrides de Bootstrap.
+  Los he limpiado y he usado variables.
+  Estos se aplican a tu <nav> en header2.html
+*/
+
+.navbar-custom {
+    background-color: var(--color-fondo-componente) !important;
+    border-bottom: 1px solid var(--color-borde);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* Sombra más sutil */
+}
+.navbar-custom .navbar-brand {
+    color: var(--color-texto) !important;
+    font-weight: bold;
+    font-size: 1.8rem; /* (Ajuste de tu h1) */
+}
+.navbar-custom .nav-link {
+    color: var(--color-texto-secundario) !important;
+    font-weight: 500;
+}
+.navbar-custom .nav-link:hover {
+    color: var(--color-hover-primario) !important;
+}
+
+/* Dropdown (soluciona el color del texto) */
+.navbar-custom .dropdown-toggle {
+    color: var(--color-texto-secundario) !important;
+}
+.navbar-custom .dropdown-toggle:hover {
+    color: var(--color-hover-primario) !important;
+}
+
+/* Estilos del menú dropdown */
+.navbar-custom .dropdown-menu {
+    position: absolute;
+    z-index: 2000;
+    background-color: var(--color-fondo-componente);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--borde-radio);
+}
+.navbar-custom .dropdown-item {
+    color: var(--color-texto);
+}
+.navbar-custom .dropdown-item:hover {
+    background-color: var(--color-fondo);
+    color: var(--color-hover-primario);
+}
+
+
+/* FOOTER */
+footer {
+    background: var(--color-texto); /* (Tu --color-gris-oscuro) */
+    color: var(--color-fondo);      /* (Tu --color-gris-claro) */
+    padding: 30px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: auto; /* Parte clave del "sticky footer" */
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+footer a:hover {
+    color: var(--color-resaltado);
+    text-decoration: none; /* <-- Sin subrayado */
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/base :: html}" lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:fragment="extraCss">
+        <link rel="stylesheet" th:href="@{/css/estadisticas.css}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    </th:block>
+</head>
+
+<div th:fragment="contenido">
+    <main class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 th:text="${titulo}">Estadísticas de Categorías</h1>
+            <a th:href="${urlExportarCategorias}" class="btn btn-success">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Exportar CSV
+            </a>
+        </div>
+
+        <div class="stat-card-simple">
+            <div class="table-responsive-sm">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                    <tr>
+                        <th class="text-center">Categoría</th>
+                        <th class="text-center">Provincia</th>
+                        <th class="text-center">Cantidad en provincia</th>
+                        <th class="text-center">Hora</th>
+                        <th class="text-center">Cantidad en hora</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(estCategorias)}">
+                        <td colspan="5" class="text-center p-4">No hay datos de categorías disponibles.</td>
+                    </tr>
+                    <tr th:each="cat : ${estCategorias}">
+                        <td class="text-center" th:text="${cat.categoria}"></td>
+                        <td class="text-center" th:text="${cat.provincia}"></td>
+                        <td class="text-center" th:text="${cat.cantidad_hechos_provincia}"></td>
+                        <td class="text-center" th:text="${cat.hora} "></td>
+                        <td class="text-center" th:text="${cat.cantidad_hechos_hora}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a th:href="@{/estadisticas}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Volver al Dashboard
+            </a>
+        </div>
+    </main>
+</div>
+</html>
